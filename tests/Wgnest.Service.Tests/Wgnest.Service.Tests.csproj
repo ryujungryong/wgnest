@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Wgnest.Contracts\Wgnest.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Wgnest.Service\Wgnest.Service.csproj" />
+    <ProjectReference Include="Client\Wgnest.Service.Tests.Client.csproj"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Client\**" />
+    <EmbeddedResource Remove="Client\**" />
+    <None Remove="Client\**" />
+  </ItemGroup>
+
+  <Target Name="CopyTestClient" AfterTargets="Build">
+    <ItemGroup>
+      <_TestClientFiles Include="$(MSBuildThisFileDirectory)Client\bin\$(Configuration)\net10.0-windows\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_TestClientFiles)"
+          DestinationFolder="$(OutDir)testclient\%(RecursiveDir)"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

@@ -1,0 +1,15 @@
+# WGNest server template.
+# setup-server.sh writes the live file to /etc/wireguard/wg0.conf.
+# Never commit a real PrivateKey.
+
+[Interface]
+Address = 10.8.0.1/24
+ListenPort = 51820
+PrivateKey = <SERVER_PRIVATE_KEY>
+SaveConfig = false
+
+# add-client.sh appends peers in this format.
+[Peer]
+# client: example-client
+PublicKey = <CLIENT_PUBLIC_KEY>
+AllowedIPs = 10.8.0.2/32

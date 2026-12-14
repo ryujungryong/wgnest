@@ -1,0 +1,25 @@
+## Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+## NuGet / artifacts
+*.nupkg
+packages/
+
+## Runtime secrets and local-only files
+server/keys/
+server/*.conf
+!server/*.conf.example
+*.priv
+wgnest-profiles.json
+AGENTS.md
+plans/
+
+## Logs
+*.log
+
+## Native dependencies (official releases; never committed)
+src/Wgnest.Tunnel/Native/**/*.dll
